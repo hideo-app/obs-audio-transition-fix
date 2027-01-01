@@ -19,13 +19,20 @@ The plugin uses the private structures of libobs, which can change in any
 release. With any other version it writes a line in the log, its item in the
 Tools menu is greyed out, and it touches nothing: OBS works as without it.
 
+Close OBS, run `audio-transition-fix-<version>-windows-x64-installer.exe` from the
+Releases page, then start OBS. The installer is not signed: if SmartScreen
+stops it, choose *More info > Run anyway*. To uninstall, use the Windows
+*Installed apps* page.
+
+Or by hand, with the zip:
+
 1. Close OBS.
 2. Extract `audio-transition-fix-<version>-windows-x64.zip` into
    `%ProgramData%\obs-studio\plugins`. You should end up with
    `%ProgramData%\obs-studio\plugins\audio-transition-fix\bin\64bit\audio-transition-fix.dll`.
 3. Start OBS.
 
-To uninstall, close OBS and delete the `audio-transition-fix` folder.
+To uninstall a zip install, close OBS and delete the `audio-transition-fix` folder.
 
 ## How it works
 
@@ -103,7 +110,9 @@ cmake --build build --config RelWithDebInfo --target deploy
 
 `deploy` copies the plugin to
 `%ProgramData%\obs-studio\plugins\audio-transition-fix` (no admin needed).
-Restart OBS after deploying. The target `package_zip` builds the zip to install.
+Restart OBS after deploying. The target `package_zip` builds the
+zip to install, `package_installer` also the installer (it needs
+[Inno Setup 6](https://jrsoftware.org/isinfo.php)).
 
 ## Tests
 
